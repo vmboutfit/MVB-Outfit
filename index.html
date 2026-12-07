@@ -1,0 +1,84 @@
+import 'package:flutter/material.dart';
+void main() {
+  runApp(const MvbOutfitApp());
+}
+class MvbOutfitApp extends StatelessWidget {
+  const MvbOutfitApp({Key? key}) : super(key: key);
+  @override
+  Widget build(BuildContext context) {
+    return MaterialApp(
+      title: 'MVB.Outfit',
+      debugShowCheckedModeBanner: false,
+      theme: ThemeData(
+        primarySwatch: Colors.blue,
+      ),
+      home: const AffiliateHomeScreen(),
+    );
+  }
+}
+class AffiliateHomeScreen extends StatelessWidget {
+  const AffiliateHomeScreen({Key? key}) : super(key: key);
+  @override
+  Widget build(BuildContext context) {
+    return Scaffold(
+      appBar: AppBar(
+        title: const Text('MVB.Outfit Affiliate'),
+        centerTitle: true,
+      ),
+      body: Padding(
+        padding: const EdgeInsets.all(16.0),
+        child: Column(
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: [
+            const Text(
+              'Selamat Datang di MVB.Outfit!',
+              style: TextStyle(fontSize: 22, fontWeight: FontWeight.bold),
+            ),
+            const SizedBox(height: 8),
+            const Text(
+              'Temukan produk fashion pilihan dan bagikan link afiliasimu di sini.',
+              style: TextStyle(fontSize: 16, color: Colors.grey),
+            ),
+            const SizedBox(height: 24),
+            ElevatedButton.icon(
+              onPressed: () {
+                // Aksi tombol salin link
+                ScaffoldMessenger.of(context).showSnackBar(
+                  const SnackBar(content: Text('Link afiliasi MVB.Outfit disalin!')),
+                );
+              },
+              icon: const Icon(Icons.copy),
+              label: const Text('Salin Link Afiliasi'),
+            ),
+            const SizedBox(height: 16),
+            const Text(
+              'Produk Unggulan:',
+              style: TextStyle(fontSize: 18, fontWeight: FontWeight.bold),
+            ),
+            const SizedBox(height: 8),
+            Expanded(
+              child: ListView(
+                children: const [
+                  Card(
+                    child: ListTile(
+                      leading: Icon(Icons.checkroom, color: Colors.blue),
+                      title: Text('Kemeja Casual MVB'),
+                      subtitle: Text('Komisi: Rp 15.000 / penjualan'),
+                    ),
+                  ),
+                  Card(
+                    child: ListTile(
+                      leading: Icon(Icons.checkroom, color: Colors.blue),
+                      title: Text('Hoodie Oversize MVB'),
+                      subtitle: Text('Komisi: Rp 25.000 / penjualan'),
+                    ),
+                  ),
+                ],
+              ),
+            ),
+          ],
+        ),
+      ),
+    );
+  }
+}
